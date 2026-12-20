@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Colourway library</title>
-<meta name="claude:search" content="A light, playful library of two- to five-colour combinations, including top-rated ColourLovers palettes, such as pine green with walnut brown, each with its colour names and hex codes. Filter by style (luxurious, playful, engaging, calm, earthy, bold, retro), search by colour, copy any hex code with a click, and preview each palette as buttons or as a full sample website. A side menu and header search bar find colourways fast. Recommended and most-copied rows sit at the top, the hero shuffles through palettes, and a button gallery shows styles like outline, glow, carbon fibre, glass and neon in any colourway. Like a colour palette generator or swatch book.">
+<meta name="claude:search" content="A light library with an animated aurora background that takes on the shown colourway, of two- to five-colour combinations, including top-rated ColourLovers palettes, such as pine green with walnut brown, each with its colour names and hex codes. Filter by style (luxurious, playful, engaging, calm, earthy, bold, retro), search by colour, copy any hex code with a click, and preview each palette as buttons or as a full sample website. A side menu and header search bar find colourways fast. Recommended and most-copied rows sit at the top, the hero shuffles through palettes, and a button gallery shows styles like outline, glow, carbon fibre, glass and neon in any colourway. Like a colour palette generator or swatch book.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
-:root{--b1:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='280' opacity='.42'><path transform='translate(30 40) rotate(0)' d='M-7 0H7M0-7V7' stroke='%2301796F' stroke-width='3' stroke-linecap='round'/><path transform='translate(140 30) rotate(15)' d='M-7 0H7M0-7V7' stroke='%23FF4A1C' stroke-width='3' stroke-linecap='round'/><path transform='translate(220 110) rotate(0)' d='M-7 0H7M0-7V7' stroke='%23E1AD01' stroke-width='3' stroke-linecap='round'/><path transform='translate(90 130) rotate(45)' d='M-7 0H7M0-7V7' stroke='%232F6BFF' stroke-width='3' stroke-linecap='round'/><path transform='translate(180 200) rotate(10)' d='M-7 0H7M0-7V7' stroke='%23FF5FA2' stroke-width='3' stroke-linecap='round'/><path transform='translate(40 220) rotate(30)' d='M-7 0H7M0-7V7' stroke='%23FF4A1C' stroke-width='3' stroke-linecap='round'/><path transform='translate(250 250) rotate(45)' d='M-7 0H7M0-7V7' stroke='%2301796F' stroke-width='3' stroke-linecap='round'/><path transform='translate(120 260) rotate(20)' d='M-7 0H7M0-7V7' stroke='%23E1AD01' stroke-width='3' stroke-linecap='round'/></svg>");--b2:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='280' opacity='.42'><g fill='none' stroke-width='3' stroke-linecap='round'><path d='M20 60c20-30 40 30 60 0s40 30 60 0' stroke='%23FF4A1C'/><path d='M180 40c10 20 30 20 30 0s-20-20-30 0 0 40 20 40' stroke='%232F6BFF'/><path d='M40 180q20-40 40 0t40 0t40 0' stroke='%2301796F'/><path d='M200 200c-20 10-10 40 10 30s10-40-20-20' stroke='%23FF5FA2'/><path d='M120 120l20-14 6 22 18-16' stroke='%23E1AD01'/><path d='M20 260c30-10 30 10 60 0' stroke='%23E1AD01'/></g></svg>");--b3:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='280' opacity='.42'><path transform='translate(40 40) rotate(20)' d='M-7 0H7M0-7V7' stroke='%23FF4A1C' stroke-width='3' stroke-linecap='round'/><path transform='translate(200 150) rotate(0)' d='M-7 0H7M0-7V7' stroke='%232F6BFF' stroke-width='3' stroke-linecap='round'/><path transform='translate(110 240) rotate(45)' d='M-7 0H7M0-7V7' stroke='%2301796F' stroke-width='3' stroke-linecap='round'/><circle cx='150' cy='50' r='7' fill='none' stroke='%23E1AD01' stroke-width='3'/><circle cx='60' cy='160' r='5' fill='%23FF5FA2'/><circle cx='240' cy='250' r='4' fill='%2301796F'/><rect x='220' y='60' width='12' height='12' rx='2' transform='rotate(25 226 66)' fill='%232F6BFF'/><path d='M90 100q12-14 24 0t24 0' fill='none' stroke='%23FF4A1C' stroke-width='3' stroke-linecap='round'/><path d='M170 220l14-8' stroke='%23FF5FA2' stroke-width='3' stroke-linecap='round'/><rect x='20' y='250' width='10' height='10' fill='%23E1AD01' transform='rotate(-15 25 255)'/></svg>");color-scheme:light;--bg:light-dark(#ffffff,#0e100f);--panel:light-dark(#f3f3f0,#17191a);--ink:light-dark(#121212,#f2f2ee);--mute:light-dark(#62625e,#a3a39d);--line:light-dark(#e4e4df,#2a2c2c);--card:light-dark(#ffffff,#151717);--acc:#ff4a1c;--hero:#01796F;--heroInk:#fff;--f:"Archivo",system-ui,sans-serif}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0e100f);--panel:light-dark(#f3f3f0,#17191a);--ink:light-dark(#121212,#f2f2ee);--mute:light-dark(#62625e,#a3a39d);--line:light-dark(#e4e4df,#2a2c2c);--card:light-dark(#ffffff,#151717);--acc:#ff4a1c;--hero:#01796F;--heroInk:#fff;--f:"Archivo",system-ui,sans-serif}
 :root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:150px;scroll-behavior:smooth}
@@ -184,10 +184,7 @@ footer.site-foot a{color:var(--bg)}
 .site footer{padding:18px 24px;font-size:14px}
 
 body{background-color:#fff}
-body[data-bg=crosses]{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='280' opacity='.42'><path transform='translate(30 40) rotate(0)' d='M-7 0H7M0-7V7' stroke='%2301796F' stroke-width='3' stroke-linecap='round'/><path transform='translate(140 30) rotate(15)' d='M-7 0H7M0-7V7' stroke='%23FF4A1C' stroke-width='3' stroke-linecap='round'/><path transform='translate(220 110) rotate(0)' d='M-7 0H7M0-7V7' stroke='%23E1AD01' stroke-width='3' stroke-linecap='round'/><path transform='translate(90 130) rotate(45)' d='M-7 0H7M0-7V7' stroke='%232F6BFF' stroke-width='3' stroke-linecap='round'/><path transform='translate(180 200) rotate(10)' d='M-7 0H7M0-7V7' stroke='%23FF5FA2' stroke-width='3' stroke-linecap='round'/><path transform='translate(40 220) rotate(30)' d='M-7 0H7M0-7V7' stroke='%23FF4A1C' stroke-width='3' stroke-linecap='round'/><path transform='translate(250 250) rotate(45)' d='M-7 0H7M0-7V7' stroke='%2301796F' stroke-width='3' stroke-linecap='round'/><path transform='translate(120 260) rotate(20)' d='M-7 0H7M0-7V7' stroke='%23E1AD01' stroke-width='3' stroke-linecap='round'/></svg>")}
-body[data-bg=scribbles]{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='280' opacity='.42'><g fill='none' stroke-width='3' stroke-linecap='round'><path d='M20 60c20-30 40 30 60 0s40 30 60 0' stroke='%23FF4A1C'/><path d='M180 40c10 20 30 20 30 0s-20-20-30 0 0 40 20 40' stroke='%232F6BFF'/><path d='M40 180q20-40 40 0t40 0t40 0' stroke='%2301796F'/><path d='M200 200c-20 10-10 40 10 30s10-40-20-20' stroke='%23FF5FA2'/><path d='M120 120l20-14 6 22 18-16' stroke='%23E1AD01'/><path d='M20 260c30-10 30 10 60 0' stroke='%23E1AD01'/></g></svg>")}
-body[data-bg=confetti]{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='280' opacity='.42'><path transform='translate(40 40) rotate(20)' d='M-7 0H7M0-7V7' stroke='%23FF4A1C' stroke-width='3' stroke-linecap='round'/><path transform='translate(200 150) rotate(0)' d='M-7 0H7M0-7V7' stroke='%232F6BFF' stroke-width='3' stroke-linecap='round'/><path transform='translate(110 240) rotate(45)' d='M-7 0H7M0-7V7' stroke='%2301796F' stroke-width='3' stroke-linecap='round'/><circle cx='150' cy='50' r='7' fill='none' stroke='%23E1AD01' stroke-width='3'/><circle cx='60' cy='160' r='5' fill='%23FF5FA2'/><circle cx='240' cy='250' r='4' fill='%2301796F'/><rect x='220' y='60' width='12' height='12' rx='2' transform='rotate(25 226 66)' fill='%232F6BFF'/><path d='M90 100q12-14 24 0t24 0' fill='none' stroke='%23FF4A1C' stroke-width='3' stroke-linecap='round'/><path d='M170 220l14-8' stroke='%23FF5FA2' stroke-width='3' stroke-linecap='round'/><rect x='20' y='250' width='10' height='10' fill='%23E1AD01' transform='rotate(-15 25 255)'/></svg>")}
-.hero{background:transparent!important;--hero:#fff;--heroInk:#121212;color:#121212}
+.hero{position:relative;isolation:isolate;background:#fff!important;--hero:#fff;--heroInk:#121212;color:#121212}
 .hero .wrap{min-height:min(620px,calc(100vh - 68px))}
 .go.pri{background:#121212;color:#fff;border-color:#121212}.go:hover{background:#121212;color:#fff}
 .bgpick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:26px}
@@ -197,6 +194,8 @@ body[data-bg=confetti]{background-image:url("data:image/svg+xml,<svg xmlns='http
 .bgpick button[aria-pressed=true]{border-color:#121212;box-shadow:0 0 0 2px #121212 inset}
 .rows,main,.bar{}
 .styles,footer.site-foot{background:#121212}
+#aurora{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(#fff0,#fff);z-index:-1;pointer-events:none}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:50;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px -10px #0008}
 #toast.on{transform:translateX(-50%) translateY(0)}
 #toast i{width:16px;height:16px;border-radius:5px;box-shadow:inset 0 0 0 1px #fff4}
@@ -217,12 +216,11 @@ body[data-bg=confetti]{background-image:url("data:image/svg+xml,<svg xmlns='http
  <div><h4>Number of colours</h4><div id="ssizes"></div></div>
  <div><h4>Fun</h4><button class="sl" id="sRand">Random colourway</button></div>
 </aside>
-<section class="hero" id="top"><div class="wrap">
+<section class="hero" id="top"><canvas id="aurora" aria-hidden="true"></canvas><div class="wrap">
   <div>
     <p class="kicker">A library of colours that belong together</p>
     <h1>Escape the basic AI color presets</h1>
     <p class="lede">Hand-matched duos and the top-rated palettes from ColourLovers, each with names and hex codes. Copy any colour in one click, and see every palette on a real website.</p>
-    <div class="bgpick" id="bgpick"><span>Background</span><button data-bg="crosses"><i style="background-image:var(--b1)"></i>Crosses</button><button data-bg="scribbles"><i style="background-image:var(--b2)"></i>Scribbles</button><button data-bg="confetti"><i style="background-image:var(--b3)"></i>Confetti</button><button data-bg="plain"><i></i>Plain</button></div>
     <div class="stats"><div><b id="nPal">0</b><span>colourways</span></div><div><b id="nCol">0</b><span>colours</span></div><div><b>7</b><span>styles</span></div></div>
   </div>
   <div><div class="fan" id="mosaic"></div>
@@ -430,9 +428,45 @@ $('sq').onkeydown=e=>{if(e.key==='Enter'){$('q').value=$('sq').value;draw();go()
 $('hq').oninput=()=>{$('q').value=$('hq').value;draw()};
 $('hq').onkeydown=e=>{if(e.key==='Enter')go()};
 $('q').addEventListener('input',()=>{$('hq').value=$('q').value});
-const setBg=v=>{document.body.dataset.bg=v;document.querySelectorAll('#bgpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bg===v));try{localStorage.setItem('cw-bg',v)}catch{}};
-let bg0='crosses';try{bg0=localStorage.getItem('cw-bg')||bg0}catch{}setBg(bg0);
-$('bgpick').onclick=e=>{const b=e.target.closest('[data-bg]');if(b)setBg(b.dataset.bg)};
+/* aurora background, coloured by the current colourway, follows the pointer */
+const AU={set(){}};
+{const cv=$('aurora'),gl=cv.getContext('webgl',{antialias:false,alpha:true,premultipliedAlpha:false});
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(gl){
+  const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs=`precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;uniform vec3 c1;uniform vec3 c2;uniform vec3 c3;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.02;a*=.5;}return v;}
+  void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.);float tt=t*.07;
+   vec2 q=vec2(fbm(p*1.3+tt),fbm(p*1.3-tt+4.));
+   float f=fbm(p*1.1+q*1.7+vec2(tt*1.5,-tt)+(m-.5)*.6);
+   vec3 col=mix(c1,c2,smoothstep(.3,.7,q.x));col=mix(col,c3,smoothstep(.5,.85,q.y)*.7);
+   float d=distance(uv*vec2(r.x/r.y,1.),m*vec2(r.x/r.y,1.));
+   float band=smoothstep(.3,.75,f)*smoothstep(1.15,.35,uv.y)*smoothstep(-.2,.45,uv.y);
+   float a=clamp(band*.85+smoothstep(.35,0.,d)*.4,0.,.85);
+   gl_FragColor=vec4(col,a);}`;
+  const sh=(ty,src)=>{const x=gl.createShader(ty);gl.shaderSource(x,src);gl.compileShader(x);return x};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+  if(gl.getProgramParameter(pr,gl.LINK_STATUS)){
+   gl.useProgram(pr);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+   const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+   const U=k=>gl.getUniformLocation(pr,k),uR=U('r'),uT=U('t'),uM=U('m'),uC=[U('c1'),U('c2'),U('c3')];
+   
+   const v3=h=>{const n=parseInt(h.slice(1),16);return[(n>>16)/255,(n>>8&255)/255,(n&255)/255]};
+   let cur=[[.3,.55,1],[.25,.85,.76],[1,.62,.35]],tgt=cur.map(x=>x.slice());
+   AU.set=hs=>{const sat=hs.map(h=>{const[r,g,b]=v3(h),mx=Math.max(r,g,b),mn=Math.min(r,g,b);return[h,mx-mn+(mx>.15&&mx<.97?.2:0)]}).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);while(sat.length<3)sat.push(sat[sat.length-1]);tgt=sat.slice(0,3).map(v3);if(reduce){cur=tgt.map(x=>x.slice());frame(0)}};
+   let px=.5,py=.6,sx=.5,sy=.6,vis=true;
+   const size=()=>{const d=Math.min(devicePixelRatio||1,1.5)*.5;cv.width=Math.max(1,cv.clientWidth*d|0);cv.height=Math.max(1,cv.clientHeight*d|0);gl.viewport(0,0,cv.width,cv.height)};
+   const ro=new ResizeObserver(size);ro.observe(cv);size();
+   $('top').addEventListener('pointermove',e=>{const q=cv.getBoundingClientRect();px=(e.clientX-q.left)/q.width;py=1-(e.clientY-q.top)/q.height});
+   function frame(ms){sx+=(px-sx)*.05;sy+=(py-sy)*.05;cur=cur.map((c,i)=>c.map((v,k)=>v+(tgt[i][k]-v)*.03));
+    gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,reduce?20:ms/1000+20);gl.uniform2f(uM,sx,sy);uC.forEach((u,i)=>gl.uniform3fv(u,cur[i]));
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3);if(!reduce&&vis)requestAnimationFrame(frame)}
+   const io=new IntersectionObserver(([e])=>{const was=vis;vis=e.isIntersecting;if(vis&&!was&&!reduce)requestAnimationFrame(frame)});io.observe(cv);
+   requestAnimationFrame(frame);
+  }}}
+const _ss=setSpot;setSpot=i=>{_ss(i);AU.set(P[i][2].map(x=>x[1]))};AU.set(P[spot][2].map(x=>x[1]));
 draw();rows();loadWorld();setSpot(P.findIndex(p=>p[0]==='Pine & Brown'));
 setInterval(()=>{if(!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!$('mosaic').matches(':hover'))setSpot(Math.floor(Math.random()*P.length))},6000);
 }
