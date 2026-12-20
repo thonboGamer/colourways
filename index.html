@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Colourway library</title>
-<meta name="claude:search" content="A large library of two- to five-colour combinations, including top-rated ColourLovers palettes, such as pine green with walnut brown, each with its colour names and hex codes. Filter by style (luxurious, playful, engaging, calm, earthy, bold, retro), search by colour, copy any hex code with a click, and preview each palette as buttons or as a full sample website. Recommended and most-copied rows sit at the top, the hero shuffles through palettes, and a button gallery shows styles like outline, glow, carbon fibre, glass and neon in any colourway. Like a colour palette generator or swatch book.">
+<meta name="claude:search" content="A large library of two- to five-colour combinations, including top-rated ColourLovers palettes, such as pine green with walnut brown, each with its colour names and hex codes. Filter by style (luxurious, playful, engaging, calm, earthy, bold, retro), search by colour, copy any hex code with a click, and preview each palette as buttons or as a full sample website. A side menu and header search bar find colourways fast. Recommended and most-copied rows sit at the top, the hero shuffles through palettes, and a button gallery shows styles like outline, glow, carbon fibre, glass and neon in any colourway. Like a colour palette generator or swatch book.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -106,6 +106,26 @@ footer a{color:inherit}
 .bmeta{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .bmeta b{font-size:15px}.bmeta small{display:block;color:var(--mute);font-size:13px;font-weight:400}
 .bmeta .chip{white-space:nowrap;flex:none;min-height:38px;padding:0 14px;font-size:14px}
+.hd{display:flex;align-items:center;gap:12px;flex:1;justify-content:flex-end}
+#hq{flex:0 1 320px;min-height:44px}
+.mb{display:flex;align-items:center;gap:8px}
+.burger{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.burger i,.burger i::before,.burger i::after{display:block;width:18px;height:2px;background:currentColor;position:relative}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0}.burger i::before{top:-6px}.burger i::after{top:6px}
+.side{position:fixed;inset:0 auto 0 0;width:min(320px,88vw);background:var(--card);border-right:1px solid var(--line);z-index:30;transform:translateX(-102%);transition:transform .25s;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:18px}
+.side.on{transform:none}
+.shade{position:fixed;inset:0;background:#0006;z-index:29}.shade[hidden]{display:none}
+.side h4{margin:0 0 6px;font-size:13px;color:var(--mute);font-weight:500}
+.side a,.side .sl{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:10px;color:var(--ink);text-decoration:none;font:500 16px "DM Sans";background:none;border:0;width:100%;text-align:start;cursor:pointer}
+.side a:hover,.side .sl:hover{background:light-dark(#f1f1f1,#262626)}
+.side .sl i{width:14px;height:14px;border-radius:4px}
+.side .top{display:flex;justify-content:space-between;align-items:center}
+.side input{width:100%}
+.res{display:grid;gap:4px;margin-top:8px}
+.res button{display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 8px;border-radius:10px;border:0;background:none;color:var(--ink);font:500 15px "DM Sans";cursor:pointer;text-align:start}
+.res button:hover{background:light-dark(#f1f1f1,#262626)}
+.res .bars{display:flex;width:56px;height:22px;border-radius:6px;overflow:hidden;flex:none}.res .bars i{flex:1}
+@media(max-width:760px){#hq{display:none}}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:500;transition:transform .25s;z-index:9}
 #toast.on{transform:translateX(-50%) translateY(0)}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding:28px 0}nav{display:none}}
@@ -113,8 +133,17 @@ footer a{color:inherit}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="logo">Colourways</div><nav><a href="#library">Library</a><a href="#buttons">Buttons</a><a href="#styles">Styles</a></nav></div></header>
-<section class="wrap hero">
+<header><div class="wrap"><div class="mb"><button class="burger" id="menuB" aria-label="Open menu" aria-expanded="false"><i></i></button><div class="logo">Colourways</div></div><div class="hd"><input type="search" id="hq" placeholder="Search colourways" aria-label="Search colourways"><nav><a href="#library">Library</a><a href="#buttons">Buttons</a><a href="#styles">Styles</a></nav></div></div></header>
+<div class="shade" id="shade" hidden></div>
+<aside class="side" id="side" aria-label="Menu">
+ <div class="top"><div class="logo">Colourways</div><button class="chip" id="menuX">Close</button></div>
+ <div><input type="search" id="sq" placeholder="Search colours or names" aria-label="Search in menu"><div class="res" id="sres"></div></div>
+ <div><h4>Go to</h4><a href="#top">Home</a><a href="#rows">Recommended</a><a href="#library">Library</a><a href="#buttons">Button styles</a><a href="#styles">Styles guide</a></div>
+ <div><h4>Styles</h4><div id="sstyles"></div></div>
+ <div><h4>Number of colours</h4><div id="ssizes"></div></div>
+ <div><h4>Fun</h4><button class="sl" id="sRand">Random colourway</button></div>
+</aside>
+<section class="wrap hero" id="top">
   <div>
     <h1>Escape the basic AI color presets</h1>
     <p>Hundreds of colourways, from two-colour duos to five-colour sets. Some are matched by hand, like pine green and walnut brown; the rest are the top-rated palettes on ColourLovers. Each one comes with its colour names and hex numbers. Filter by mood, click any colour to copy its code, and click <b>See example</b> to view the palette on a sample website.</p>
@@ -298,7 +327,7 @@ const BS=[
 ['Underline slide','Text with a growing line','L',c=>`X{${B}background:none;color:${c.dark};padding:8px 2px;border-radius:0;background-image:linear-gradient(${c.acc},${c.acc});background-size:0 3px;background-position:0 100%;background-repeat:no-repeat}X:hover{background-size:100% 3px}`],
 ['Dotted','Halftone dot texture','L',c=>`X{${B}color:${txt(c.acc)};border-radius:12px;background:radial-gradient(${al(c.dark,.35)} 1.2px,transparent 1.4px) 0 0/8px 8px,${c.acc}}X:hover{background-size:6px 6px,auto}`],
 ['Ghost pill','Barely there until hovered','D',c=>`X{${B}background:${al(c.light,.08)};color:${c.light};border:1px solid ${al(c.light,.35)};border-radius:999px}X:hover{background:${c.light};color:${c.dark}}`]];
-const opt=$('bpal');opt.innerHTML=P.map((p,i)=>`<option value="${i}">${p[0].replace(/[<&]/g,'')} (${p[1]})</option>`).join('');
+const opt=$('bpal');opt.innerHTML=P.map((p,i)=>`<option value="${i}">${p[0].replace(/&/g,'&amp;').replace(/</g,'&lt;')} (${p[1]})</option>`).join('');
 let bi=P.findIndex(p=>p[0]==='Electric Launch');
 function btns(){const pal=P[bi],c=roles(pal[2]);opt.value=bi;$('bdots').innerHTML=c.all.map(h=>`<i style="background:${h}"></i>`).join('');
  const stage={L:c.light,D:c.dark,S:c.light,A:`linear-gradient(135deg,${c.acc},${c.acc2==c.acc?c.dark:c.acc2})`};
@@ -307,6 +336,25 @@ function btns(){const pal=P[bi],c=roles(pal[2]);opt.value=bi;$('bdots').innerHTM
 opt.onchange=()=>{bi=+opt.value;btns()};$('brand').onclick=()=>{bi=Math.floor(Math.random()*P.length);btns()};
 $('bgrid').addEventListener('click',async e=>{const b=e.target.closest('[data-k]');if(!b)return;const css=BS[+b.dataset.k][3](roles(P[bi][2])).replaceAll('X','.btn').replaceAll('pulse.btn','pulse').replace(/}/g,'}\n');try{await navigator.clipboard.writeText(css);toast('Copied CSS for '+BS[+b.dataset.k][0])}catch{toast('Copy was blocked')}});
 btns();
+const side=$('side'),shade=$('shade');
+const openM=o=>{side.classList.toggle('on',o);shade.hidden=!o;$('menuB').setAttribute('aria-expanded',o);if(o)$('sq').focus()};
+$('menuB').onclick=()=>openM(true);$('menuX').onclick=()=>openM(false);shade.onclick=()=>openM(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')openM(false)});
+side.addEventListener('click',e=>{if(e.target.closest('a'))openM(false)});
+const sw0={Luxurious:'#D4AF37',Playful:'#FF77BC',Engaging:'#2F6BFF',Calm:'#9FE2BF',Earthy:'#5C4033',Bold:'#E10600',Retro:'#DA9100'};
+$('sstyles').innerHTML=['All',...Object.keys(S)].map(k=>`<button class="sl" data-s="${k}"><i style="background:${sw0[k]||'conic-gradient(red,gold,lime,cyan,blue,magenta,red)'}"></i>${k==='All'?'All styles':k}</button>`).join('');
+$('ssizes').innerHTML=[[0,'Any size'],[2,'2 colours'],[4,'4 colours'],[5,'5 colours']].map(([n,t])=>`<button class="sl" data-n="${n}">${t}</button>`).join('');
+const go=()=>{openM(false);$('library').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+$('sstyles').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;document.querySelector(`#filters .chip[data-s="${b.dataset.s}"]`).click();go()};
+$('ssizes').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;document.querySelector(`.sz[data-n="${b.dataset.n}"]`).click();go()};
+$('sRand').onclick=()=>{openM(false);ex(P[Math.floor(Math.random()*P.length)])};
+const match=q=>{q=q.trim().toLowerCase();return q?P.map((p,i)=>[p,i]).filter(([p])=>(p[0]+' '+p[1]+' '+p[2].flat().join(' ')).toLowerCase().includes(q)):[]};
+$('sq').oninput=()=>{const m=match($('sq').value);$('sres').innerHTML=m.slice(0,8).map(([p,i])=>`<button data-i="${i}"><span class="bars">${p[2].map(c=>`<i style="background:${c[1]}"></i>`).join('')}</span>${p[0].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</button>`).join('')+(m.length>8?`<button data-all>See all ${m.length} results</button>`:'')+($('sq').value.trim()&&!m.length?'<p class="src">No matches</p>':'')};
+$('sres').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.all!=null){$('q').value=$('sq').value;draw();go()}else{openM(false);ex(P[+b.dataset.i])}};
+$('sq').onkeydown=e=>{if(e.key==='Enter'){$('q').value=$('sq').value;draw();go()}};
+$('hq').oninput=()=>{$('q').value=$('hq').value;draw()};
+$('hq').onkeydown=e=>{if(e.key==='Enter')go()};
+$('q').addEventListener('input',()=>{$('hq').value=$('q').value});
 draw();rows();loadWorld();setSpot(P.findIndex(p=>p[0]==='Pine & Brown'));
 setInterval(()=>{if(!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!$('mosaic').matches(':hover'))setSpot(Math.floor(Math.random()*P.length))},6000);
 }
