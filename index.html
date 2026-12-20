@@ -8,8 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
-.logo em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-stretch:100%;font-size:1.45em;line-height:.8;letter-spacing:.02em;margin-left:-8px;color:#ff4a1c;display:inline-block;transform:scaleX(1.18) translateY(1px);transform-origin:left}
-.logo{font-size:22px!important;letter-spacing:.03em;padding-right:10px}
+.logo{font-size:23px!important;font-stretch:125%;font-weight:800;letter-spacing:-.02em;gap:0!important;text-transform:lowercase}
+.logo::before{margin-right:10px}
+.logo em{font-style:normal;font-weight:250;font-stretch:125%}
 :root{color-scheme:light;--bg:light-dark(#ffffff,#0e100f);--panel:light-dark(#f3f3f0,#17191a);--ink:light-dark(#121212,#f2f2ee);--mute:light-dark(#62625e,#a3a39d);--line:light-dark(#e4e4df,#2a2c2c);--card:light-dark(#ffffff,#151717);--acc:#ff4a1c;--hero:#01796F;--heroInk:#fff;--f:"Archivo",system-ui,sans-serif}
 :root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -208,10 +209,10 @@ body{background-color:#fff}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="mb"><button class="burger" id="menuB" aria-label="Open menu" aria-expanded="false"><i></i></button><a class="logo" href="#top">Hue<em>print</em></a></div><div class="hd"><div class="srch"><input type="search" id="hq" placeholder="Search colourways" aria-label="Search colourways"></div><nav><a href="#library">Library</a><a href="#buttons">Buttons</a><a href="backgrounds.html">Backgrounds</a><a href="#styles">Styles</a></nav></div></div></header>
+<header><div class="wrap"><div class="mb"><button class="burger" id="menuB" aria-label="Open menu" aria-expanded="false"><i></i></button><a class="logo" href="#top">hue<em>print</em></a></div><div class="hd"><div class="srch"><input type="search" id="hq" placeholder="Search colourways" aria-label="Search colourways"></div><nav><a href="#library">Library</a><a href="#buttons">Buttons</a><a href="backgrounds.html">Backgrounds</a><a href="#styles">Styles</a></nav></div></div></header>
 <div class="shade" id="shade" hidden></div>
 <aside class="side" id="side" aria-label="Menu">
- <div class="top"><div class="logo">Hue<em>print</em></div><button class="chip" id="menuX">Close</button></div>
+ <div class="top"><div class="logo">hue<em>print</em></div><button class="chip" id="menuX">Close</button></div>
  <div><div class="srch" style="margin:0"><input type="search" id="sq" placeholder="Search colours or names" aria-label="Search in menu"></div><div class="res" id="sres"></div></div>
  <div><h4>Go to</h4><a href="#top">Home</a><a href="#rows">Recommended</a><a href="#library">Library</a><a href="#buttons">Button styles</a><a href="backgrounds.html">WebGL backgrounds</a><a href="#styles">Styles guide</a></div>
  <div><h4>Styles</h4><div id="sstyles"></div></div>
@@ -237,7 +238,7 @@ body{background-color:#fff}
 <div class="bgrid" id="bgrid"></div></div></section>
 <style id="bcss"></style>
 <section class="styles" id="styles"><div class="wrap"><div class="sh"><div><h2>Pick a style</h2><p>Seven moods. Click one to see its colourways.</p></div></div><div class="sgrid" id="sgrid"></div></div></section>
-<footer class="site-foot"><div class="wrap"><div><a class="logo" href="#top">Hue<em>print</em></a><p>Escape the basic AI color presets.</p></div><div>Hex codes are standard web colour numbers. Click any colour to copy it.<br>Sources: the 200 top-rated palettes from <a href="https://www.colourlovers.com">ColourLovers</a>, taken from the <a href="https://github.com/Jam3/nice-color-palettes">Jam3/nice-color-palettes</a> collection on GitHub. Colour names come from <a href="https://github.com/meodai/color-names">meodai/color-names</a>. The duos and other hand-made colourways are original to this site.</div></div></footer>
+<footer class="site-foot"><div class="wrap"><div><a class="logo" href="#top">hue<em>print</em></a><p>Escape the basic AI color presets.</p></div><div>Hex codes are standard web colour numbers. Click any colour to copy it.<br>Sources: the 200 top-rated palettes from <a href="https://www.colourlovers.com">ColourLovers</a>, taken from the <a href="https://github.com/Jam3/nice-color-palettes">Jam3/nice-color-palettes</a> collection on GitHub. Colour names come from <a href="https://github.com/meodai/color-names">meodai/color-names</a>. The duos and other hand-made colourways are original to this site.</div></div></footer>
 <div class="ex" id="ex" hidden role="dialog" aria-modal="true" aria-labelledby="exT"><div class="exbox"><div class="exhead"><h3 id="exT"></h3><button class="chip" id="exX">Close</button></div><div id="exB"></div></div></div>
 <div id="toast" role="status"></div>
 <script>
