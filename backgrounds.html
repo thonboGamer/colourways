@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Animated backgrounds · Hueprint</title>
-<meta name="claude:search" content="A gallery of live, interactive animated backgrounds: constellation particles, 3D wave terrain, star warp, flow field trails, a dot globe, pixel grid, bokeh, bending stripes, a 3D tunnel and glossy 3D spheres. Pick an effect and a colourway, move the mouse to interact, change the speed, and copy a ready-to-use code snippet. Light design with a large preview stage, like a shader gradient generator.">
+<meta name="claude:search" content="A small gallery of refined, interactive animated backgrounds: aurora, mesh gradient, light rays, hairline constellation, dot globe and contour lines. Pick an effect and a colourway, move the mouse to interact, change the speed, and copy a ready-to-use code snippet. Light design with a large preview stage, like a shader gradient generator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
@@ -73,7 +73,7 @@ input[type=range]{width:100%;accent-color:#121212;height:28px}
 <body>
 <header><div class="wrap"><a class="logo" href="index.html">hue<em>print</em></a><nav><a href="index.html#library">Library</a><a href="index.html#buttons">Buttons</a><a href="backgrounds.html" aria-current="page">Backgrounds</a></nav></div></header>
 <main class="wrap">
- <div class="intro"><div><h1>Living backgrounds</h1><p>Twenty moving backgrounds: particles, 3D landscapes, star warp, ink trails, a dot globe, plus soft gradients like aurora, plasma and silk. Pick an effect and a colourway, move your mouse over the preview, then copy the code.</p></div></div>
+ <div class="intro"><div><h1>Quiet backgrounds</h1><p>Six quiet, moving backgrounds made to sit behind real content: soft gradients with film grain and fine hairline graphics. Pick an effect and a colourway, move your mouse over the preview, then copy the code.</p></div></div>
  <div class="layout">
   <div>
    <div class="stage" id="stage"><canvas id="cv"></canvas><span class="hint">Move your mouse here</span>
@@ -126,7 +126,7 @@ $('str').oninput=()=>{st.k=+$('str').value;ui()};$('str').onchange=()=>{thumbs()
 $('fs').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen();p&&p.catch&&p.catch(()=>{})}catch{}};
 let px=.6,py=.5,sx=.6,sy=.5,cur=st.cols.map(v3),time=20,last=0;
 stage.addEventListener('pointermove',e=>{const q=stage.getBoundingClientRect();px=(e.clientX-q.left)/q.width;py=(e.clientY-q.top)/q.height});
-function size(){const d=Math.min(devicePixelRatio||1,2);cvG.width=Math.max(1,stage.clientWidth*d*.6|0);cvG.height=Math.max(1,stage.clientHeight*d*.6|0);cv2.width=Math.max(1,stage.clientWidth*d*.75|0);cv2.height=Math.max(1,stage.clientHeight*d*.75|0)}
+function size(){const d=Math.min(devicePixelRatio||1,2);cvG.width=Math.max(1,stage.clientWidth*d*.6|0);cvG.height=Math.max(1,stage.clientHeight*d*.6|0);cv2.width=Math.max(1,stage.clientWidth*d|0);cv2.height=Math.max(1,stage.clientHeight*d|0)}
 const ro=new ResizeObserver(size);ro.observe(stage);
 let vis=true;const io=new IntersectionObserver(([e])=>{const was=vis;vis=e.isIntersecting;if(vis&&!was)requestAnimationFrame(frame)});io.observe(stage);
 function frame(ms){const dt=last?Math.min(.05,(ms-last)/1000):1/60;last=ms;const sdt=reduce?0:dt*st.spd;time+=sdt;sx+=(px-sx)*.08;sy+=(py-sy)*.08;
@@ -146,7 +146,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches,SPEED=${st.sp
 const c=cv.getContext('2d'),C=${JSON.stringify(st.cols)};
 const make=${FX2D[f[3]].toString()};
 const fr=make();let t=20,last=0;
-const loop=ms=>{const d=Math.min(devicePixelRatio,2)*.75,w=cv.clientWidth*d|0,h=cv.clientHeight*d|0;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+const loop=ms=>{const d=Math.min(devicePixelRatio,2),w=cv.clientWidth*d|0,h=cv.clientHeight*d|0;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
 const dt=last?Math.min(.05,(ms-last)/1000):1/60;last=ms;const sd=still?0:dt*SPEED;t+=sd;sx+=(mx-sx)*.08;sy+=(my-sy)*.08;fr(c,t,sd,sx,sy,C,K);requestAnimationFrame(loop)};requestAnimationFrame(loop)})();
 <\/script>`}
  else{const c=st.cols.map(v3).map(a=>a.map(x=>+x.toFixed(3)));code=head+`

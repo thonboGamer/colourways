@@ -486,7 +486,7 @@ const _ss=setSpot;setSpot=i=>{_ss(i);AU.set(P[i][2].map(x=>x[1]))};
  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let mode=0,inst=null,t=20,last=0,px=.6,py=.5,sx=.6,sy=.5,run=false;
  try{const m=+localStorage.getItem('hp-herobg');if(m>0&&m<names.length)mode=m}catch{}
  const cols=()=>{const hs=P[spot][2].map(x=>x[1]);const sc=h=>{const n=parseInt(h.slice(1),16),r=(n>>16)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b);return mx-mn+(mx>.15&&mx<.97?.2:0)};const s=[...hs].sort((a,b)=>sc(b)-sc(a));while(s.length<3)s.push(s[s.length-1]);return s.slice(0,3)};
- const size=()=>{const d=Math.min(devicePixelRatio||1,2),w=$('top').clientWidth,h=$('top').clientHeight;hgl.width=Math.max(1,w*d*.55|0);hgl.height=Math.max(1,h*d*.55|0);h2d.width=Math.max(1,w*d*.7|0);h2d.height=Math.max(1,h*d*.7|0)};
+ const size=()=>{const d=Math.min(devicePixelRatio||1,2),w=$('top').clientWidth,h=$('top').clientHeight;hgl.width=Math.max(1,w*d*.55|0);hgl.height=Math.max(1,h*d*.55|0);h2d.width=Math.max(1,w*d|0);h2d.height=Math.max(1,h*d|0)};
  new ResizeObserver(size).observe($('top'));size();
  $('top').addEventListener('pointermove',e=>{const q=$('top').getBoundingClientRect();px=(e.clientX-q.left)/q.width;py=(e.clientY-q.top)/q.height});
  let vis=true;new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis&&mode&&!run){run=true;last=0;requestAnimationFrame(loop)}}).observe($('top'));
