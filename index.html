@@ -197,6 +197,15 @@ body{background-color:#fff}
 .bgpick button[aria-pressed=true]{border-color:#121212;box-shadow:0 0 0 2px #121212 inset}
 .rows,main,.bar{}
 .styles,footer.site-foot{background:#121212}
+.hbg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:none}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 75% at 22% 50%,#fffffff0 30%,#fff0 75%)}
+.bgsw{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;font-size:14px}
+.bgsw span{color:#62625e}
+.bgsw .pill{display:flex;align-items:center;border:1px solid #e4e4df;border-radius:999px;background:#fffd;backdrop-filter:blur(8px)}
+.bgsw .pill button{border:0;background:none;width:40px;height:40px;cursor:pointer;font:600 16px var(--f);color:#121212;border-radius:999px}
+.bgsw .pill button:hover{background:#f3f3f0}
+.bgsw .pill b{min-width:120px;text-align:center;font-weight:700}
+.bgsw a{color:#121212;font-weight:600;margin-left:8px}
 #aurora{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(#fff0,#fff);z-index:-1;pointer-events:none}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:50;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px -10px #0008}
@@ -219,7 +228,7 @@ body{background-color:#fff}
  <div><h4>Number of colours</h4><div id="ssizes"></div></div>
  <div><h4>Fun</h4><button class="sl" id="sRand">Random colourway</button></div>
 </aside>
-<section class="hero" id="top"><canvas id="aurora" aria-hidden="true"></canvas><div class="wrap">
+<section class="hero" id="top"><canvas id="aurora" aria-hidden="true"></canvas><canvas id="hgl" class="hbg" aria-hidden="true"></canvas><canvas id="h2d" class="hbg" aria-hidden="true"></canvas><div class="wrap">
   <div>
     <p class="kicker">A library of colours that belong together</p>
     <h1>Escape the basic AI color presets</h1>
@@ -227,7 +236,8 @@ body{background-color:#fff}
     <div class="stats"><div><b id="nPal">0</b><span>colourways</span></div><div><b id="nCol">0</b><span>colours</span></div><div><b>7</b><span>styles</span></div></div>
   </div>
   <div><div class="fan" id="mosaic"></div>
-    <div class="spot"><b id="spN"></b><button class="go pri" id="shuf">Shuffle</button><button class="go" id="spEx">See example</button><button class="go" id="spCopy">Copy codes</button></div></div>
+    <div class="spot"><b id="spN"></b><button class="go pri" id="shuf">Shuffle</button><button class="go" id="spEx">See example</button><button class="go" id="spCopy">Copy codes</button></div>
+    <div class="bgsw"><span>Background</span><div class="pill"><button id="bgP" aria-label="Previous background">‹</button><b id="bgN">Aurora</b><button id="bgX" aria-label="Next background">›</button></div><a href="backgrounds.html">All backgrounds</a></div></div>
 </div></section>
 <section class="wrap rows" id="rows"></section>
 <div class="wrap sh" style="margin-top:40px"><div><h2>The library</h2><p>Filter by style or number of colours. Click a colour to copy its code.</p></div></div>
@@ -241,6 +251,7 @@ body{background-color:#fff}
 <footer class="site-foot"><div class="wrap"><div><a class="logo" href="#top">hue<em>print</em></a><p>Escape the basic AI color presets.</p></div><div>Hex codes are standard web colour numbers. Click any colour to copy it.<br>Sources: the 200 top-rated palettes from <a href="https://www.colourlovers.com">ColourLovers</a>, taken from the <a href="https://github.com/Jam3/nice-color-palettes">Jam3/nice-color-palettes</a> collection on GitHub. Colour names come from <a href="https://github.com/meodai/color-names">meodai/color-names</a>. The duos and other hand-made colourways are original to this site.</div></div></footer>
 <div class="ex" id="ex" hidden role="dialog" aria-modal="true" aria-labelledby="exT"><div class="exbox"><div class="exhead"><h3 id="exT"></h3><button class="chip" id="exX">Close</button></div><div id="exB"></div></div></div>
 <div id="toast" role="status"></div>
+<script src="fx.js"></script>
 <script>
 {
 const S={
@@ -432,7 +443,7 @@ $('hq').oninput=()=>{$('q').value=$('hq').value;draw()};
 $('hq').onkeydown=e=>{if(e.key==='Enter')go()};
 $('q').addEventListener('input',()=>{$('hq').value=$('q').value});
 /* aurora background, coloured by the current colourway, follows the pointer */
-const AU={set(){}};
+const AU={set(){},on:true,start(){}};
 {const cv=$('aurora'),gl=cv.getContext('webgl',{antialias:false,alpha:true,premultipliedAlpha:false});
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(gl){
@@ -465,11 +476,29 @@ const AU={set(){}};
    $('top').addEventListener('pointermove',e=>{const q=cv.getBoundingClientRect();px=(e.clientX-q.left)/q.width;py=1-(e.clientY-q.top)/q.height});
    function frame(ms){sx+=(px-sx)*.05;sy+=(py-sy)*.05;cur=cur.map((c,i)=>c.map((v,k)=>v+(tgt[i][k]-v)*.03));
     gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,reduce?20:ms/1000+20);gl.uniform2f(uM,sx,sy);uC.forEach((u,i)=>gl.uniform3fv(u,cur[i]));
-    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3);if(!reduce&&vis)requestAnimationFrame(frame)}
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3);if(!reduce&&vis&&AU.on)requestAnimationFrame(frame)}
    const io=new IntersectionObserver(([e])=>{const was=vis;vis=e.isIntersecting;if(vis&&!was&&!reduce)requestAnimationFrame(frame)});io.observe(cv);
-   requestAnimationFrame(frame);
+   AU.start=()=>requestAnimationFrame(frame);requestAnimationFrame(frame);
   }}}
-const _ss=setSpot;setSpot=i=>{_ss(i);AU.set(P[i][2].map(x=>x[1]))};AU.set(P[spot][2].map(x=>x[1]));
+const _ss=setSpot;setSpot=i=>{_ss(i);AU.set(P[i][2].map(x=>x[1]))};
+/* hero background switcher: aurora + shared effects from fx.js */
+{const H=window.HP,L=H?H.FX.filter(f=>f[0]!=='Aurora'):[],names=['Aurora',...L.map(f=>f[0])],hgl=$('hgl'),h2d=$('h2d'),c2=h2d.getContext('2d'),G=H?H.makeGL(hgl,{antialias:false}):null;
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let mode=0,inst=null,t=20,last=0,px=.6,py=.5,sx=.6,sy=.5,run=false;
+ try{const m=+localStorage.getItem('hp-herobg');if(m>0&&m<names.length)mode=m}catch{}
+ const cols=()=>{const hs=P[spot][2].map(x=>x[1]);const sc=h=>{const n=parseInt(h.slice(1),16),r=(n>>16)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b);return mx-mn+(mx>.15&&mx<.97?.2:0)};const s=[...hs].sort((a,b)=>sc(b)-sc(a));while(s.length<3)s.push(s[s.length-1]);return s.slice(0,3)};
+ const size=()=>{const d=Math.min(devicePixelRatio||1,2),w=$('top').clientWidth,h=$('top').clientHeight;hgl.width=Math.max(1,w*d*.55|0);hgl.height=Math.max(1,h*d*.55|0);h2d.width=Math.max(1,w*d*.7|0);h2d.height=Math.max(1,h*d*.7|0)};
+ new ResizeObserver(size).observe($('top'));size();
+ $('top').addEventListener('pointermove',e=>{const q=$('top').getBoundingClientRect();px=(e.clientX-q.left)/q.width;py=(e.clientY-q.top)/q.height});
+ let vis=true;new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis&&mode&&!run){run=true;last=0;requestAnimationFrame(loop)}}).observe($('top'));
+ function loop(ms){if(!mode||!vis){run=false;return}const dt=last?Math.min(.05,(ms-last)/1000):1/60;last=ms;const sd=rm?0:dt;t+=sd;sx+=(px-sx)*.08;sy+=(py-sy)*.08;
+  const f=L[mode-1],C=cols();if(f[2]==='gl'){if(G)H.renderGL(G,f[3],hgl.width,hgl.height,t,sx,1-sy,C.map(H.v3),.75)}else if(inst)inst(c2,t,sd,sx,sy,C,.7);
+  if(rm){run=false;return}requestAnimationFrame(loop)}
+ function setMode(m){mode=(m+names.length)%names.length;$('bgN').textContent=names[mode];try{localStorage.setItem('hp-herobg',mode)}catch{}
+  const f=mode?L[mode-1]:null;$('aurora').style.display=mode?'none':'block';hgl.style.display=f&&f[2]==='gl'?'block':'none';h2d.style.display=f&&f[2]==='2d'?'block':'none';
+  AU.on=!mode;if(!mode){AU.start();return}inst=f[2]==='2d'?H.FX2D[f[3]]():null;if(!run){run=true;last=0;requestAnimationFrame(loop)}}
+ if(!H){$('bgP').disabled=$('bgX').disabled=true}
+ $('bgP').onclick=()=>setMode(mode-1);$('bgX').onclick=()=>setMode(mode+1);
+ if(mode)setMode(mode)}AU.set(P[spot][2].map(x=>x[1]));
 draw();rows();loadWorld();setSpot(P.findIndex(p=>p[0]==='Pine & Brown'));
 setInterval(()=>{if(!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!$('mosaic').matches(':hover'))setSpot(Math.floor(Math.random()*P.length))},6000);
 }
