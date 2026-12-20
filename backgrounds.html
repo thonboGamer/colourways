@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebGL backgrounds · Colourways</title>
+<meta name="claude:search" content="A gallery of live, interactive WebGL backgrounds such as aurora, liquid gradient, plasma, blobs, ripples, cells, silk and halftone dots. Pick an effect and a colourway, move the mouse to interact, change the speed, and copy a ready-to-use code snippet. Light design with a large preview stage, like a shader gradient generator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--panel:#f3f3f0;--ink:#121212;--mute:#62625e;--line:#e4e4df;--acc:#ff4a1c;--f:"Archivo",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,.logo{font-stretch:125%;font-weight:800;line-height:1.02;margin:0}
+button,input{font-family:var(--f)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,#fff 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font-size:19px;display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+.logo::before{content:"";width:22px;height:22px;border-radius:6px;background:conic-gradient(#01796F 0 25%,#ff4a1c 0 50%,#e1ad01 0 75%,#5c3a21 0)}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:10px}
+nav a:hover,nav a[aria-current]{background:var(--panel)}
+.intro{padding:44px 0 24px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.intro h1{font-size:clamp(34px,5vw,60px)}
+.intro p{margin:12px 0 0;color:var(--mute);max-width:36em;font-size:17px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;padding-bottom:70px}
+.stage{position:relative;border-radius:24px;overflow:hidden;background:#fff;border:1px solid var(--line);aspect-ratio:16/10;min-height:340px;box-shadow:0 30px 60px -36px #0007}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.over{position:absolute;inset:auto 0 0 0;padding:24px;display:flex;justify-content:space-between;align-items:end;gap:12px;pointer-events:none}
+.over h2{font-size:clamp(24px,3.4vw,40px);color:var(--oi,#121212);text-shadow:0 1px 20px rgb(255 255 255 / .25)}
+.over p{margin:4px 0 0;color:var(--oi,#121212);opacity:.8;font-weight:500}
+.tools{position:absolute;top:14px;right:14px;display:flex;gap:8px}
+.ib{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:rgb(255 255 255 / .85);backdrop-filter:blur(8px);color:#121212;font:600 14px var(--f);cursor:pointer;box-shadow:0 4px 14px -6px #0005}
+.ib:hover{background:#fff}
+.hint{position:absolute;top:14px;left:14px;padding:8px 12px;border-radius:999px;background:rgb(255 255 255 / .85);backdrop-filter:blur(8px);font-size:13px;font-weight:600;color:#121212}
+aside{display:grid;gap:18px;align-content:start}
+.box{border:1px solid var(--line);border-radius:18px;padding:16px;background:#fff}
+.box h3{margin:0 0 10px;font-size:13px;color:var(--mute);font-weight:600}
+.pals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pals button{border:1.5px solid var(--line);border-radius:12px;padding:5px;background:#fff;cursor:pointer;display:grid;gap:4px}
+.pals button span{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.pals button span i{flex:1}
+.pals button small{font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pals button[aria-pressed=true]{border-color:#121212;box-shadow:inset 0 0 0 1px #121212}
+.cust{display:flex;gap:8px;margin-top:10px;align-items:center}
+.cust input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;padding:3px;background:#fff;cursor:pointer}
+.cust small{color:var(--mute);font-size:13px}
+input[type=range]{width:100%;accent-color:#121212;height:28px}
+.row{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.row span{color:var(--mute);font-weight:500;font-variant-numeric:tabular-nums}
+.copy{width:100%;min-height:48px;border-radius:999px;border:0;background:#121212;color:#fff;font:700 15px var(--f);cursor:pointer}
+.copy:hover{background:var(--acc)}
+.fx{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:14px;padding:6px 0 70px}
+.fx button{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;padding:0;cursor:pointer;text-align:start;transition:transform .2s,box-shadow .2s}
+.fx button:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px #0006}
+.fx button[aria-pressed=true]{border-color:#121212;box-shadow:inset 0 0 0 1px #121212}
+.fx img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--panel)}
+.fx b{display:block;padding:10px 12px 0;font-size:15px}
+.fx small{display:block;padding:0 12px 12px;color:var(--mute);font-size:13px}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-top:10px}
+.sh h2{font-size:26px;font-stretch:115%}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:#121212;color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s;z-index:50}
+#toast.on{transform:translateX(-50%) translateY(0)}
+.stage:fullscreen{border-radius:0;aspect-ratio:auto}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.stage{aspect-ratio:4/5}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="index.html">Colourways</a><nav><a href="index.html#library">Library</a><a href="index.html#buttons">Buttons</a><a href="backgrounds.html" aria-current="page">Backgrounds</a></nav></div></header>
+<main class="wrap">
+ <div class="intro"><div><h1>Living backgrounds</h1><p>Ten WebGL effects you can drop behind a hero section. Pick an effect and a colourway, move your mouse over the preview, then copy the code.</p></div></div>
+ <div class="layout">
+  <div>
+   <div class="stage" id="stage"><canvas id="cv"></canvas><span class="hint">Move your mouse here</span>
+    <div class="tools"><button class="ib" id="fs">Fullscreen</button></div>
+    <div class="over"><div><h2 id="fxName"></h2><p id="fxDesc"></p></div></div></div>
+  </div>
+  <aside>
+   <div class="box"><h3>Colours</h3><div class="pals" id="pals"></div>
+    <div class="cust"><input type="color" id="k1" aria-label="Colour 1"><input type="color" id="k2" aria-label="Colour 2"><input type="color" id="k3" aria-label="Colour 3"><small>Or pick your own</small></div></div>
+   <div class="box"><div class="row"><label for="spd">Speed</label><span id="spdV">1.0×</span></div><input type="range" id="spd" min="0" max="3" step="0.1" value="1">
+    <div class="row" style="margin-top:8px"><label for="str">Strength</label><span id="strV">100%</span></div><input type="range" id="str" min="0.2" max="1" step="0.05" value="1"></div>
+   <button class="copy" id="copy">Copy code</button>
+  </aside>
+ </div>
+ <div class="sh"><h2>All effects</h2></div>
+ <div class="fx" id="fx"></div>
+</main>
+<div id="toast" role="status"></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const PALS=[['Pine & Walnut',['#01796F','#5C4033','#8A9A5B']],['Electric Launch',['#2F6BFF','#D4FF3A','#0E1525']],['Sunset Energy',['#FF5A36','#D7267B','#FFB627']],['Ocean Breeze',['#9FE2BF','#5D8AA8','#F4E1C1']],['Emerald & Gold',['#046307','#D4AF37','#0F0F0F']],['Bubblegum Pop',['#FF77BC','#FFE135','#5BC0EB']],['Lavender Fields',['#B497D6','#C6D6C3','#F4D6D6']],['Royal Velvet',['#4B2C6B','#C9A227','#F7E7CE']],['Neon Night',['#39FF14','#FF3CAC','#2B59FF']]];
+const COMMON=`precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;uniform vec3 c1;uniform vec3 c2;uniform vec3 c3;uniform float k;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.02;a*=.5;}return v;}
+vec3 pal(float x){x=fract(x);return x<.333?mix(c1,c2,x*3.):x<.666?mix(c2,c3,(x-.333)*3.):mix(c3,c1,(x-.666)*3.);}
+`;
+const FX=[
+['Aurora','Soft northern lights that drift toward the pointer',`void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.);float tt=t*.07;vec2 q=vec2(fbm(p*1.3+tt),fbm(p*1.3-tt+4.));float f=fbm(p*1.1+q*1.7+vec2(tt*1.5,-tt)+(m-.5)*.6);vec3 col=mix(c1,c2,smoothstep(.3,.7,q.x));col=mix(col,c3,smoothstep(.5,.85,q.y)*.7);float d=distance(p,m*vec2(r.x/r.y,1.));float a=clamp(smoothstep(.3,.75,f)*smoothstep(1.15,.35,uv.y)*smoothstep(-.2,.45,uv.y)*.9+smoothstep(.35,0.,d)*.4,0.,.9)*k;gl_FragColor=vec4(mix(vec3(1.),col,a),1.);}`],
+['Liquid gradient','Slow melting mesh of all three colours',`void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.)*1.4;float tt=t*.12;p+=(m-.5)*.5;for(int i=1;i<5;i++){float fi=float(i);p.x+=.35/fi*sin(fi*2.*p.y+tt+.3*fi);p.y+=.35/fi*cos(fi*1.6*p.x+tt*.8);}float v=.5+.5*sin(p.x+p.y);vec3 col=mix(mix(c1,c2,v),c3,.5+.5*sin(p.y*1.3-tt));gl_FragColor=vec4(mix(vec3(1.),col,k),1.);}`],
+['Plasma','Bold, retro colour waves',`void main(){vec2 uv=(gl_FragCoord.xy-.5*r)/r.y;float tt=t*.5;vec2 mm=(m-.5)*vec2(r.x/r.y,1.);float v=sin(uv.x*6.+tt)+sin((uv.y*6.+tt)*.7)+sin(length(uv-mm)*10.-tt*1.5)+sin(length(uv+vec2(sin(tt*.3),cos(tt*.4)))*8.);vec3 col=pal(v*.18+tt*.03);gl_FragColor=vec4(mix(vec3(1.),col,k),1.);}`],
+['Blobs','Gooey shapes; one follows your mouse',`void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.);float a=r.x/r.y;float tt=t*.4;float s=0.;vec3 acc=vec3(0.);for(int i=0;i<5;i++){float fi=float(i);vec2 c=vec2(a*(.5+.38*sin(tt*(.6+fi*.13)+fi*1.7)),.5+.36*cos(tt*(.5+fi*.11)+fi*2.3));float w=.045/dot(p-c,p-c);s+=w;acc+=w*pal(fi/5.);}vec2 mc=m*vec2(a,1.);float wm=.06/dot(p-mc,p-mc);s+=wm;acc+=wm*c3;vec3 col=acc/s;float e=smoothstep(.9,1.1,s*.25);gl_FragColor=vec4(mix(vec3(1.),col,e*k),1.);}`],
+['Grain glow','Two soft spotlights with film grain',`void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.);float a=r.x/r.y;vec2 a1=vec2(a*(.3+.1*sin(t*.3)),.7+.1*cos(t*.25));vec2 a2=m*vec2(a,1.);float g1=exp(-3.*distance(p,a1)*distance(p,a1)*2.);float g2=exp(-4.*distance(p,a2)*distance(p,a2)*2.);vec3 col=vec3(1.);col=mix(col,c1,g1*k);col=mix(col,c2,g2*k*.9);col=mix(col,c3,smoothstep(.6,0.,uv.y)*.35*k);col+=(h(gl_FragCoord.xy+fract(t))-.5)*.08;gl_FragColor=vec4(col,1.);}`],
+['Ripples','Water rings spreading from the pointer',`void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.);vec2 c=m*vec2(r.x/r.y,1.);float d=distance(p,c);float w=sin(d*40.-t*4.)*exp(-d*3.);float w2=sin(distance(p,vec2(.2,.2))*30.-t*3.)*exp(-distance(p,vec2(.2,.2))*2.5)*.6;float v=w+w2;vec3 col=mix(c1,c2,smoothstep(-.5,.5,v));col=mix(col,c3,smoothstep(.6,1.,v));float a=(.25+.75*abs(v))*k;gl_FragColor=vec4(mix(vec3(1.),col,clamp(a,0.,1.)),1.);}`],
+['Cells','Moving stained-glass cells',`vec2 hh(vec2 p){return vec2(h(p),h(p+17.3));}void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.)*5.;vec2 i=floor(p),f=fract(p);float md=9.,md2=9.;vec2 id;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(x,y);vec2 o=hh(i+g);o=.5+.45*sin(t*.6+6.28*o);float d=length(g+o-f);if(d<md){md2=md;md=d;id=i+g;}else if(d<md2)md2=d;}vec2 mp=m*vec2(r.x/r.y,1.)*5.;float near=smoothstep(2.5,0.,distance(id+.5,mp));vec3 col=pal(h(id)+near*.3);float edge=smoothstep(.0,.08,md2-md);col=mix(vec3(1.),col,edge*k*(.55+.45*near));gl_FragColor=vec4(col,1.);}`],
+['Silk','Flowing ribbons like folded fabric',`void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.);float tt=t*.25;p+=(m-.5)*.3;float v=0.;for(int i=0;i<4;i++){float fi=float(i);v+=sin(p.x*(2.+fi)+sin(p.y*(1.5+fi*.7)+tt*(1.+fi*.3))*1.8+tt);}v/=4.;float sh=.5+.5*sin(v*6.);vec3 col=mix(c1,c2,.5+.5*v);col=mix(col,c3,pow(sh,6.)*.8);col=mix(col,vec3(1.),pow(sh,20.)*.6);gl_FragColor=vec4(mix(vec3(1.),col,k),1.);}`],
+['Halftone','Dot grid that swells near the pointer',`void main(){float s=22.;vec2 g=gl_FragCoord.xy/s;vec2 i=floor(g),f=fract(g)-.5;vec2 c=(i+.5)*s/r;vec2 a=vec2(r.x/r.y,1.);float d=distance(c*a,m*a);float wave=.5+.5*sin(c.x*6.+c.y*4.-t*1.5);float rad=.12+.3*wave+.35*smoothstep(.45,0.,d);vec3 col=pal(c.x*.6+c.y*.3+t*.03);float dot_=smoothstep(rad,rad-.06,length(f));gl_FragColor=vec4(mix(vec3(1.),col,dot_*k),1.);}`],
+['Lines','Contour lines like a moving map',`void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.);float f=fbm(p*2.2+vec2(t*.05,t*.03)+(m-.5)*.6);float l=abs(fract(f*14.)-.5);float line=smoothstep(.08,0.,l);vec3 col=pal(f*1.4);vec3 base=mix(vec3(1.),col,.12*k);gl_FragColor=vec4(mix(base,col,line*k),1.);}`]
+];
+const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const v3=x=>{const n=parseInt(x.slice(1),16);return[(n>>16)/255,(n>>8&255)/255,(n&255)/255]};
+function makeGL(cv,opts){const gl=cv.getContext('webgl',opts);if(!gl)return null;const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const progs=FX.map(f=>{const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(f[0],gl.getShaderInfoLog(s));return s};const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,COMMON+f[2]));gl.linkProgram(p);const U=k=>gl.getUniformLocation(p,k);return{p,loc:gl.getAttribLocation(p,'p'),r:U('r'),t:U('t'),m:U('m'),c:[U('c1'),U('c2'),U('c3')],k:U('k')}});return{gl,progs}}
+function render(G,i,w,h,time,mx,my,cols,k){const{gl,progs}=G,P=progs[i];gl.viewport(0,0,w,h);gl.useProgram(P.p);gl.enableVertexAttribArray(P.loc);gl.vertexAttribPointer(P.loc,2,gl.FLOAT,false,0,0);gl.uniform2f(P.r,w,h);gl.uniform1f(P.t,time);gl.uniform2f(P.m,mx,my);P.c.forEach((u,j)=>gl.uniform3fv(u,cols[j]));gl.uniform1f(P.k,k);gl.drawArrays(gl.TRIANGLES,0,3)}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let st={fx:0,pal:0,cols:PALS[0][1].slice(),spd:1,k:1};
+try{const s=JSON.parse(localStorage.getItem('cw-bgfx')||'null');if(s)st={...st,...s}}catch{}
+const h0=location.hash.slice(1);const fi=FX.findIndex(f=>f[0].toLowerCase().replace(/ /g,'-')===h0);if(fi>=0)st.fx=fi;
+const save=()=>{try{localStorage.setItem('cw-bgfx',JSON.stringify(st))}catch{}};
+const cv=$('cv'),G=makeGL(cv,{antialias:false,preserveDrawingBuffer:false});
+const thumbCv=document.createElement('canvas');thumbCv.width=320;thumbCv.height=200;const T=makeGL(thumbCv,{preserveDrawingBuffer:true});
+if(!G){$('stage').insertAdjacentHTML('beforeend','<p style="position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center">WebGL is not available in this browser, so the live preview cannot run.</p>')}
+$('pals').innerHTML=PALS.map((p,i)=>`<button data-i="${i}"><span>${p[1].map(c=>`<i style="background:${c}"></i>`).join('')}</span><small>${p[0]}</small></button>`).join('');
+function thumbs(){if(!T)return;const cols=st.cols.map(v3);$('fx').innerHTML=FX.map((f,i)=>{render(T,i,320,200,20+i*3,.65,.55,cols,st.k);return`<button data-i="${i}" aria-pressed="${i===st.fx}"><img alt="" src="${thumbCv.toDataURL('image/jpeg',.85)}"><b>${f[0]}</b><small>${f[1]}</small></button>`}).join('')}
+function ui(){document.querySelectorAll('#pals button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===st.pal));document.querySelectorAll('#fx button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===st.fx));['k1','k2','k3'].forEach((id,j)=>$(id).value=st.cols[j]);$('fxName').textContent=FX[st.fx][0];$('fxDesc').textContent=FX[st.fx][1];$('spd').value=st.spd;$('spdV').textContent=(+st.spd).toFixed(1)+'×';$('str').value=st.k;$('strV').textContent=Math.round(st.k*100)+'%';history.replaceState(null,'','#'+FX[st.fx][0].toLowerCase().replace(/ /g,'-'));save()}
+$('pals').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;st.pal=+b.dataset.i;st.cols=PALS[st.pal][1].slice();ui();thumbs();ui()};
+['k1','k2','k3'].forEach((id,j)=>$(id).oninput=()=>{st.cols[j]=$(id).value;st.pal=-1;ui()});
+['k1','k2','k3'].forEach(id=>$(id).onchange=()=>{thumbs();ui()});
+$('fx').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;st.fx=+b.dataset.i;ui();$('stage').scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})};
+$('spd').oninput=()=>{st.spd=+$('spd').value;ui()};
+$('str').oninput=()=>{st.k=+$('str').value;ui()};
+$('str').onchange=()=>{thumbs();ui()};
+$('fs').onclick=()=>{const s=$('stage');(document.fullscreenElement?document.exitFullscreen():s.requestFullscreen?.())?.catch?.(()=>{})};
+let px=.6,py=.5,sx=.6,sy=.5,cur=st.cols.map(v3),time=20,last=0;
+$('stage').addEventListener('pointermove',e=>{const q=cv.getBoundingClientRect();px=(e.clientX-q.left)/q.width;py=1-(e.clientY-q.top)/q.height});
+const size=()=>{const d=Math.min(devicePixelRatio||1,2)*.6;cv.width=Math.max(1,cv.clientWidth*d|0);cv.height=Math.max(1,cv.clientHeight*d|0)};
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+let vis=true;const io=new IntersectionObserver(([e])=>{const was=vis;vis=e.isIntersecting;if(vis&&!was)requestAnimationFrame(frame)});io.observe(cv);
+function frame(ms){const dt=last?Math.min(.05,(ms-last)/1000):0;last=ms;if(!reduce)time+=dt*st.spd;sx+=(px-sx)*.06;sy+=(py-sy)*.06;const tg=st.cols.map(v3);cur=cur.map((c,i)=>c.map((v,j)=>v+(tg[i][j]-v)*.08));
+ if(G)render(G,st.fx,cv.width,cv.height,time,sx,sy,cur,st.k);
+ const L=lum(st.cols);$('stage').style.setProperty('--oi',L);
+ if(vis&&G)requestAnimationFrame(frame);else last=0}
+function lum(cs){return'#121212'}
+const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(window._t);window._t=setTimeout(()=>$('toast').classList.remove('on'),1800)};
+$('copy').onclick=async()=>{const f=FX[st.fx],c=st.cols.map(v3).map(a=>a.map(x=>+x.toFixed(3)));
+ const code=`<!-- ${f[0]} background (WebGL). Put this inside the element you want it behind; give that element position:relative -->
+<canvas id="bg-${f[0].toLowerCase().replace(/ /g,'-')}" style="position:absolute;inset:0;width:100%;height:100%;z-index:-1"></canvas>
+<script>
+(()=>{const cv=document.currentScript.previousElementSibling,gl=cv.getContext('webgl');if(!gl)return;
+const fs=\`${(COMMON+f[2]).replace(/`/g,'\\`')}\`;
+const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return x};
+const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);gl.useProgram(p);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const l=gl.getAttribLocation(p,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+const U=k=>gl.getUniformLocation(p,k);gl.uniform3f(U('c1'),${c[0]});gl.uniform3f(U('c2'),${c[1]});gl.uniform3f(U('c3'),${c[2]});gl.uniform1f(U('k'),${st.k});
+let mx=.5,my=.5,sx=.5,sy=.5;cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=1-(e.clientY-r.top)/r.height});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const f=ms=>{const d=Math.min(devicePixelRatio,2)*.6;cv.width=cv.clientWidth*d|0;cv.height=cv.clientHeight*d|0;gl.viewport(0,0,cv.width,cv.height);sx+=(mx-sx)*.06;sy+=(my-sy)*.06;
+gl.uniform2f(U('r'),cv.width,cv.height);gl.uniform1f(U('t'),still?20:20+ms/1000*${st.spd});gl.uniform2f(U('m'),sx,sy);gl.drawArrays(gl.TRIANGLES,0,3);if(!still)requestAnimationFrame(f)};requestAnimationFrame(f)})();
+<\/script>`;
+ try{await navigator.clipboard.writeText(code);toast('Copied code for '+f[0])}catch{toast('Copy was blocked by the browser')}};
+thumbs();ui();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
