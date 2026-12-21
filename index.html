@@ -215,6 +215,21 @@ body{background-color:#fff}
 @media(max-width:900px){.hd nav{display:none}}
 @media(max-width:760px){.hd .srch{display:none}.hero .wrap{grid-template-columns:1fr;min-height:0;padding-block:40px}.fan{height:300px}.site .hh{grid-template-columns:1fr}footer.site-foot .wrap{grid-template-columns:1fr}.stats div{padding-right:16px;margin-right:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+.ai{padding:56px 0 8px}.ai .box{max-width:780px;margin:0 auto;text-align:center}
+.ai h2{font-size:clamp(28px,4vw,44px);font-stretch:118%;font-weight:800;letter-spacing:-.025em;margin:0 0 8px}
+.ai h2 em{font-style:normal;font-weight:300}.ai p.l{color:var(--mut,#666);margin:0 0 22px}
+.ai form{display:flex;gap:8px;padding:8px;border-radius:20px;background:#fff;border:1px solid rgba(0,0,0,.1);box-shadow:0 12px 40px -18px rgba(0,0,0,.25);transition:box-shadow .2s}
+.ai form:focus-within{box-shadow:0 0 0 4px rgba(0,0,0,.06),0 16px 44px -18px rgba(0,0,0,.3)}
+.ai textarea{flex:1;border:0;outline:0;resize:none;font:500 16px/1.45 var(--f);padding:12px 14px;min-height:52px;background:transparent;color:inherit}
+.ai form button{font:700 15px var(--f);border:0;border-radius:14px;padding:0 22px;background:var(--ink);color:var(--bg);cursor:pointer;white-space:nowrap}
+.ai form button:disabled{opacity:.55;cursor:wait}
+.ai .chips2{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.ai .chips2 button{font:600 13px var(--f);border:1px solid rgba(0,0,0,.12);background:transparent;border-radius:999px;padding:6px 12px;cursor:pointer;color:inherit}
+.ai .chips2 button:hover{background:rgba(0,0,0,.05)}
+.ai .sum{margin:26px auto 14px;font-weight:600;max-width:700px;text-align:center}
+.ai .why{font-size:13px;line-height:1.4;margin:0 0 8px;color:var(--mut,#555)}
+.ai .aig{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,300px));justify-content:center;gap:18px}
+@media(max-width:560px){.ai form{flex-direction:column}.ai form button{min-height:46px}}
 </style>
 </head>
 <body>
@@ -240,6 +255,13 @@ body{background-color:#fff}
     <div class="bgsw"><span>Background</span><div class="pill"><button id="bgP" aria-label="Previous background">‹</button><b id="bgN">Aurora</b><button id="bgX" aria-label="Next background">›</button></div><a href="backgrounds.html">All backgrounds</a></div></div>
 </div></section>
 <section class="wrap rows" id="rows"></section>
+<section class="wrap ai" id="ai"><div class="box">
+<h2>Let AI decide <em>your colours</em></h2>
+<p class="l">Describe your idea. AI picks the best-fitting colourways from the library.</p>
+<form id="aiF"><textarea id="aiQ" rows="2" maxlength="500" placeholder="e.g. A cosy coffee shop app for students who study late at night"></textarea><button id="aiB">Pick colours</button></form>
+<div class="chips2" id="aiEx"><button type="button">Luxury watch brand</button><button type="button">Kids' learning game</button><button type="button">Calm meditation app</button><button type="button">Bold esports team</button><button type="button">Organic farm shop</button></div>
+</div><p class="sum" id="aiS" hidden></p><div class="aig" id="aiR"></div></section>
+
 <div class="wrap sh" style="margin-top:40px"><div><h2>The library</h2><p>Filter by style or number of colours. Click a colour to copy its code.</p></div></div>
 <div class="bar" id="library"><div class="wrap" id="filters"><div class="srch"><input type="search" id="q" placeholder="green, gold, #8B5A2B" aria-label="Search colourways"></div></div></div>
 <main class="wrap"><div id="sizes"></div><div class="grid" id="grid"></div><p class="empty" id="empty" hidden>No colourways match. Try another colour or style.</p></main>
@@ -392,6 +414,42 @@ function ex(p){const [name,st,c]=p,{dark,light,acc,acc2,all}=roles(c),T=txt,hc=l
 const close=()=>{$('ex').hidden=true};$('exX').onclick=close;$('ex').addEventListener('click',e=>{if(e.target.id==='ex')close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.see');if(b)ex(P[+b.dataset.i])});
 $('grid').addEventListener('click',async e=>{const b=e.target.closest('[data-hex]');if(!b)return;const h=b.dataset.hex;const pi=b.closest('.pal')?.querySelector('.see')?.dataset.i;if(pi!=null)bump(+pi);let ok=true;try{await navigator.clipboard.writeText(h)}catch{ok=false}toast(ok?`Copied ${h}`:`${h} (copy blocked)`,h)});
+/* ---- AI colour picker: Claude via Supabase Edge Function, with an instant local matcher as fallback ---- */
+(()=>{
+const KW={Luxurious:'luxury luxurious premium elegant gold jewel jewelry watch fashion hotel wine high-end exclusive rich classy boutique perfume spa',
+Playful:'kids kid child children fun game toy playful candy party cartoon school colourful colorful happy cute bright youth',
+Engaging:'app startup tech saas social fintech product dashboard modern energetic sports fitness community launch marketing',
+Calm:'calm meditation yoga wellness health sleep relax peaceful minimal soft clinic therapy care mindful ocean quiet',
+Earthy:'organic farm nature eco green garden coffee cafe bakery food outdoor wood forest natural sustainable rustic tea plant',
+Bold:'bold esports gaming loud strong power gym music festival streetwear poster urban punk sport racing',
+Retro:'retro vintage 70s 80s 90s old classic diner vinyl nostalgic arcade record film analog'};
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+function local(q){q=q.toLowerCase();const w=q.split(/[^a-zæøå0-9-]+/).filter(Boolean);
+ const sc={};for(const k in KW){sc[k]=w.filter(x=>KW[k].split(' ').some(y=>y===x||(x.length>3&&y.startsWith(x)))).length}
+ const night=/night|dark|late|moody|cosy|cozy/.test(q),light=/light|airy|fresh|clean|white/.test(q);
+ return P.map((p,i)=>{let s=(sc[p[1]]||0)*3;const t=(p[0]+' '+p[2].map(c=>c[0]).join(' ')).toLowerCase();
+  w.forEach(x=>{if(x.length>3&&t.includes(x))s+=2});
+  const L=p[2].reduce((a,c)=>{const[r,g,b]=hx(c[1]);return a+(.3*r+.6*g+.1*b)},0)/p[2].length;
+  if(night)s+=1.5*(1-L);if(light)s+=1.5*L;s+=((i*7919)%97)/1000;return{i,s}})
+ .sort((a,b)=>b.s-a.s).slice(0,3).map(o=>({index:o.i,reason:`A strong ${P[o.i][1].toLowerCase()} match for your idea.`}))}
+const show=(r,note)=>{const S=$('aiS');S.hidden=false;S.textContent=(r.summary||'Best fits for your idea')+(note?' · '+note:'');
+ let h=r.picks.map(k=>`<div><p class="why">${esc(k.reason)}</p>${card(P[k.index])}</div>`).join('');
+ if(r.custom&&Array.isArray(r.custom.colors)){const c=r.custom.colors.filter(x=>/^#[0-9a-f]{6}$/i.test(x.hex)).map(x=>[String(x.name).slice(0,40),x.hex.toUpperCase()]);
+  if(c.length>1){const p=[String(r.custom.name||'Made for you').slice(0,50),'Engaging',c,'AI original'];P.push(p);h+=`<div><p class="why">A new colourway made just for this idea.</p>${card(p)}</div>`}}
+ $('aiR').innerHTML=h;$('aiR').scrollIntoView({behavior:'smooth',block:'nearest'})};
+async function run(q){q=q.trim();if(!q){$('aiQ').focus();return}const B=$('aiB');B.disabled=true;B.textContent='Thinking…';
+ try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),45000);
+  const r=await fetch(SB.url+'/functions/v1/pick-colours',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',apikey:SB.key},
+   body:JSON.stringify({idea:q,palettes:P.filter(p=>p[3]!=='AI original').map((p,i)=>[i,p[0],p[1],p[2].map(c=>c[1])])})});clearTimeout(t);
+  const j=await r.json();if(!r.ok||!j.picks||!j.picks.length)throw 0;show(j)}
+ catch{show({summary:'Quick matches for your idea',picks:local(q)},'AI offline, used the built-in matcher')}
+ finally{B.disabled=false;B.textContent='Pick colours'}}
+$('aiF').addEventListener('submit',e=>{e.preventDefault();run($('aiQ').value)});
+$('aiQ').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();run($('aiQ').value)}});
+$('aiEx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('aiQ').value=b.textContent;run(b.textContent)});
+$('aiR').addEventListener('click',async e=>{const s=e.target.closest('.see');if(s)return ex(P[+s.dataset.i]);const b=e.target.closest('[data-hex]');if(!b)return;
+ try{await navigator.clipboard.writeText(b.dataset.hex);toast('Copied '+b.dataset.hex,b.dataset.hex)}catch{toast(b.dataset.hex)}});
+})();
 addEventListener('claude:export',e=>e.detail.setRows('#grid',P.map(p=>({Colourway:p[0],Style:p[1],Colours:p[2].map(c=>c[0]+' '+c[1]).join(', ')}))));
 const al=(h,a)=>{const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`};
 const B='font:700 15px "DM Sans",sans-serif;padding:14px 28px;border:0;cursor:pointer;transition:all .25s;';
